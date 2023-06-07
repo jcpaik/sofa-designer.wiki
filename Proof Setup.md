@@ -1,9 +1,0 @@
-# Branch-and-Bound Tree $\mathcal{T}$
-
-The difficulty with the niche $\mathcal{N}(K)$ is that the order $\mathbf{i}_K$ of the lines appearing in the niche can change drastically depending on the cap $K$. We need extra restrictions on the coordinates $\mathbf{p}$ of $K$ to ensure a niche with a fixed order $\mathbf{i}_K$ of lines. To this end, `SofaDesigner` builds a custom branch-and-bound tree $\mathcal{T}$ and stores it as a JSON-formatted file.
-
-The tree $\mathcal{T}$ is a complete binary tree representing the subset of $\mathcal{K}_\Theta$ with $\mathcal{A} \geq 2.2195$. Each node $N_i$ is equipped with a finite set $I_i$ of affine-linear combinations of the coordinates $\mathbf{p}$. Each $f \in I_i$ represents the inequality $f \geq 0$, so that the node $N_i$ represents the subset $\mathcal{K}_i \subseteq \mathcal{K}_\Theta$ where the value of $f$ is non-negative for every $f \in I_i$. The root node $N_1$ of the tree $\mathcal{T}$ represents the whole $\mathcal{K}_\Theta$ with the constraints $I_i = {s_0, s_1, \dots, s_{2n}}$. Every non-leaf node $N_i$ is split into two child nodes $N_j$ and $N_k$ by the inequalities $g_i \geq 0$ and $-g_i \geq 0$ for some affine-linear combination $g_i$ of the coordinates $\mathbf{p}$. So, the constraints $I_j$ of node $N_j$ is $I_j = I_i \cup \left\{ g_i \right\}$, and the constraints $I_k$ of node $N_k$ is $I_k = I_i \cup \left\{-g_i  \right\}$. This ensures that the union of the sets $\mathcal{K}_i$ represented by the leaf nodes $N_i$ of $\mathcal{T}$ is equal to the whole space $\mathcal{K}_\Theta$.
-
-The first task of a verifier is to verify that the file representing $\mathcal{T}$ indeed adheres to the aforementioned property above.
-
-TODO: under construction from here...
