@@ -2,9 +2,9 @@
 
 A sofa can be seen as the intersection of rotating hallways (see the figure above). So by taking a finite number of hallways and taking the polygonal intersection $S$, we get an approximation of the sofa with a larger area. Let $\Theta$ be a finite set of angles such that $\{0, \pi/2\} \subseteq \Theta \subseteq [0, \pi/2]$. That is, $\Theta$ is a partition
 $$0 = \theta_0 < \theta_1 < \theta_2 < \cdots < \theta_n = \pi/2$$
-of the interval $[0, \pi/2]$. `SofaDesigner` computes the set of all _monotone hallway intersections_ $S$ with the set of angles $\Theta$ and an area at least $2.2195\dots$.  Essentially, $S$ is the polygonal intersection of the finite number of hallways of width 1 rotated by each angle of $\Theta$, approximating a sofa from above (see the figure below).
+of the interval $[0, \pi/2]$. `SofaDesigner` computes the set of all _monotone hallway intersections_ $S$ with the set of angles $\Theta$ and an area at least $2.2195\dots$.  Essentially, $S$ is the polygonal intersection of the finite number of hallways of width 1 rotated by each angle of $\Theta$, approximating a sofa from above.
 
-`SofaDesigner` produces computer-assisted proofs of mathematical facts about an arbitrary intersection $S$. 
+`SofaDesigner` produces computer-assisted proofs of mathematical facts about an arbitrary intersection $S$. It generates proofs in computer files, so that the files representing the proofs can be verified separately by a verifier independent from `SofaDesigner`. The purpose of this is to ensure that the correctness of the proof do not depend on the correctness of the specific implementation of `SofaDesigner` (which consists of thousand lines of C++), and to enable cross-validation by multiple independent parties.
 
 - `SofaDesigner`
 	1. Computes the set $\mathcal{S}$ of all monotone hallway intersections $S$ with an area at least $2.2195\dots$, and stores it as a tree structure $\mathcal{T}$ in a JSON format.
