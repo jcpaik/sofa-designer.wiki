@@ -1,4 +1,4 @@
-![[monotone-sofa.svg]]
+![Monotone Sofa](images/monotone-sofa.svg)
 
 A sofa can be seen as the intersection of rotating hallways (see the figure above). So by taking a finite number of hallways and taking the polygonal intersection $S$, we get an approximation of the sofa with a larger area. Let $\Theta$ be a finite set of angles such that $\{0, \pi/2\} \subseteq \Theta \subseteq [0, \pi/2]$. That is, $\Theta$ is a partition
 $$0 = \theta_0 < \theta_1 < \theta_2 < \cdots < \theta_n = \pi/2$$
