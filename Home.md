@@ -6,12 +6,16 @@ of the interval $[0, \pi/2]$. `SofaDesigner` computes the set of all _monotone h
 
 `SofaDesigner` produces computer-assisted proofs of mathematical facts about an arbitrary intersection $S$. It generates proofs in computer files, so that the files representing the proofs can be verified separately by a verifier independent from `SofaDesigner`. The purpose of this is to ensure that the correctness of the proof do not depend on the correctness of the specific implementation of `SofaDesigner` (which consists of thousand lines of C++), and to enable cross-validation by multiple independent parties.
 
+
+
 - `SofaDesigner`
 	1. Computes the set $\mathcal{S}$ of all monotone hallway intersections $S$ with an area at least $2.2195\dots$, and stores it as a tree structure $\mathcal{T}$ in a JSON format.
 	2. Given $\mathcal{T}$ and an inequality $I$ on an arbitrary intersection $S$ in $\mathcal{S}$, produces a proof 
 - The verifier
 	1. Verifies that the JSON-formatted tree $\mathcal{T}$ accurately represents the set $\mathcal{S}$ of all monotone hallway intersections $S$ with an area at least $2.2195\dots$.
 	2. Verifies that 
+
+
 
 # Definition of Monotone Hallway Intersection $S$
 
@@ -44,13 +48,13 @@ All three coordinate systems are convertible to each other. For example, the coo
 
 `SofaDesigner` chooses the system of support function values $p_1, \dots, p_{n-1}$ and $q_1, \dots, q_{n}$. Let $\mathbf{p} = (p_1, \dots, p_{n-1}, q_1, \dots, q_n)$ be the list of free variables in the given order. We also require each side length $s_i$ to be nonnegative in order for $K$ to be a proper cap. For any $0 \leq i \leq 2n$, let $E_i$ be the inequality $s_i \geq 0$ where $s_i$ is written in terms of $\mathbf{p}$. Define $\mathcal{K}_\Theta$ as the domain of $2n-1$ free real variables $\mathbf{p}$ in support function coordinates with the linear constraints $E_i$ for all $0 \leq i \leq n$. Then $\mathcal{K}_\Theta$ is the space of all caps of monotone hallway intersections with angle set $\Theta$. The goal of `SofaDesigner` is to understand the subset of $\mathcal{K}_\Theta$ where the cap gives rise to the monotone hallway intersection $S = H \cap \bigcap_{i=0}^n L_i$ of area at least $2.2195$.
 
-# Area of $S$ by its Niche $\mathcal{N}(K)$
+# Area of $S$ by its Niche $\mathcal{N}(K)$ and its Edge Order $\mathbf{i}_K$
 
 Let $\mathcal{A}(K)$ be the area of the monotone hallway intersection $S$ with cap $K \in \mathcal{K}_\Theta$. The goal of `SofaDesigner` is to understand the area functional $\mathcal{A} : \mathcal{K}_\Theta \to \mathbb{R}$ completely. Define the _niche_ $\mathcal{N}(K)$ of the monotone hallway intersection $S$ as the region bounded from below by the line $y=0$, and bounded from above by the upper envelope of the line $y=0$ and the half-lines $c_i$ and $d_i$ for all $0 \leq i \leq n$. For any set $X$, denote its area as $|X|$. Then the area $|S|$ of $S$ is equal to $\mathcal{A}(K) = |K| - \mathcal{N}(K)$ because $S$ is the cap $K$ subtracted by the union of inner corners $\mathcal{N}(K)$. Note that the area $|K|$ of cap is a quadratic polynomial in terms of the coordinates of $\mathcal{K}_\Theta$ (one can for example use the [shoelace formula](https://mathworld.wolfram.com/ShoelaceFormula.html)). However, the area of the niche $\mathcal{N}(K)$ is much harder to understand.
 
 If the order of edges appearing in the niche $\mathcal{N}(K)$ is determined, we can understand the area $|\mathcal{N}(K)|$ as a quadratic polynomial of the coordinates of $K$. For every $0 \leq i \leq n$, define the line $l_i$ as the line extending the half-line $d_i$, and the line $l_{-i}$ as the line extending the half-line $b_{n-i}$ (note that $l_0$ is equal to the line $y=0$ in both cases). Let $\mathbf{i}_K$ be the list of all the indices $i$ of the lines $l_i$ appearing in the niche $\mathcal{N}(K)$ from left to right. So $\mathbf{i}_K$ is either a list of length one with only one zero, or a list with length at least two starting and ending with zero. If $-n \leq i , j \leq n$ are different indices, define the point $p_{i, j}$ as the intersection of the lines $l_i$ and $l_j$. Then the coordinates of points $p_{i, j}$ are affine-linear with respect to the coordinates $\mathbf{p}$ of $\mathcal{K}_\Theta$. If $\mathbf{i}_K$ is the list $i_1, i_2, \dots, i_m$, then the vertices of the niche are exactly $p_{i_1, i_2}, p_{i_2, i_3}, \dots, p_{i_{m-1}, i_m}$ from left to right with the first and last vertex on the line $y=0$. So by using the shoelace formula, we can express the area of the niche $\mathcal{N}(K)$ in terms of the quadratic polynomials of the coordinates of $p_{i, j}$'s, and thus the coordinates $\mathbf{p}$ of $\mathcal{K}_\Theta$.
 
-# Branch-and-bound Tree $\mathcal{T}$
+# Branch-and-Bound Tree $\mathcal{T}$
 
 The difficulty with the niche $\mathcal{N}(K)$ is that the order $\mathbf{i}_K$ of the lines appearing in the niche can change drastically depending on the cap $K$. We need extra restrictions on the coordinates $\mathbf{p}$ of $K$ to ensure a niche with a fixed order $\mathbf{i}_K$ of lines. To this end, `SofaDesigner` builds a custom branch-and-bound tree $\mathcal{T}$ and stores it as a JSON-formatted file.
 
